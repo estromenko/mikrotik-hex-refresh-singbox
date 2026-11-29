@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.25.5-alpine3.22 AS build
+FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.26.11-alpine3.24 AS build
 
 ARG SING_BOX_VERSION=v1.14.6
 ARG TARGETPLATFORM
