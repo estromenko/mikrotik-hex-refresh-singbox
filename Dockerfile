@@ -1,6 +1,6 @@
 FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.25.5-alpine3.22 AS build
 
-ARG SING_BOX_VERSION=v1.14.4
+ARG SING_BOX_VERSION=v1.14.6
 ARG TARGETPLATFORM
 
 RUN apk add --no-cache ca-certificates git
