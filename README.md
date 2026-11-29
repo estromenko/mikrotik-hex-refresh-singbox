@@ -2,7 +2,7 @@
 
 ## Purpose
 
-ARMv5 image: `ghcr.io/estromenko/mikrotik-hex-refresh-singbox:0.1.2`.
+ARMv5 image: `ghcr.io/estromenko/mikrotik-hex-refresh-singbox:0.1.3`.
 
 ## Prerequisites
 
@@ -35,7 +35,7 @@ Set the mixed inbound in `config.json` to listen on `172.31.0.2:2412`. Create th
 ```
 
 ```routeros
-/container/add remote-image=ghcr.io/estromenko/mikrotik-hex-refresh-singbox:0.1.2 interface=singbox root-dir=flash/images/singbox mountlists=singbox-config name=singbox start-on-boot=yes logging=yes
+/container/add remote-image=ghcr.io/estromenko/mikrotik-hex-refresh-singbox:0.1.3 interface=singbox root-dir=flash/images/singbox mountlists=singbox-config name=singbox start-on-boot=yes logging=yes
 ```
 
 After the image download finishes and `/container/print` shows the container stopped, start it:
@@ -66,8 +66,8 @@ Place the input accept rule before any input drop rule that matches LAN traffic.
 Push to `master` to publish `:master` and `:latest`. To publish a versioned image, tag and push a commit:
 
 ```sh
-git tag v0.1.2
-git push origin v0.1.2
+git tag v0.1.3
+git push origin v0.1.3
 ```
 
-This publishes `:v0.1.2`, `:0.1.2`, and `:latest`.
+This publishes `:v0.1.3`, `:0.1.3`, and `:latest`.

@@ -7,7 +7,10 @@ RUN apk add --no-cache ca-certificates git
 
 WORKDIR /src
 
-RUN git clone --depth 1 --branch "${SING_BOX_VERSION}" https://github.com/SagerNet/sing-box.git .
+COPY reality-client-version.patch /tmp/reality-client-version.patch
+
+RUN git clone --depth 1 --branch "${SING_BOX_VERSION}" https://github.com/SagerNet/sing-box.git . \
+    && git apply /tmp/reality-client-version.patch
 
 RUN test "${TARGETPLATFORM}" = "linux/arm/v5" \
     && CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=5 go build \
