@@ -6,9 +6,13 @@ ARMv5 image: `ghcr.io/estromenko/mikrotik-hex-refresh-singbox:0.1.0`.
 
 ## Prerequisites
 
-RouterOS v7 with Container enabled and at least 64 MiB of free internal storage.
+RouterOS v7 with the Container package installed and at least 64 MiB of free internal storage.
 
 ## Quick start
+
+```routeros
+/system/device-mode/update container=yes
+```
 
 Create the directories below, upload your `config.json` to `flash/configs/singbox/` using WinBox, then run the container commands.
 
@@ -38,3 +42,13 @@ After the image download finishes and `/container/print` shows the container sto
 /container/start singbox
 ```
 
+## Publishing images
+
+Push to `master` to publish `:master` and `:latest`. To publish a versioned image, tag and push a commit:
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+This publishes `:v0.1.0`, `:0.1.0`, and `:latest`.
