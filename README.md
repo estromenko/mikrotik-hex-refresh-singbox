@@ -16,7 +16,51 @@ RouterOS v7.25.2 or later with the Container package installed and at least 100 
 
 Confirm the change with the reset/mode button or a power cycle within five minutes. RouterOS will reboot.
 
-Set the mixed inbound in `config.json` to listen on `172.31.0.2:2412`. Create the directories below, upload `config.json` to `flash/configs/singbox/` using WinBox, then run the container commands.
+Create `config.json` for one VLESS/REALITY node. Replace the placeholders with that node's values; `server` must be its address, not a selector name.
+
+```json
+{
+  "log": {
+    "level": "info"
+  },
+  "inbounds": [
+    {
+      "type": "mixed",
+      "tag": "mixed-in",
+      "listen": "172.31.0.2",
+      "listen_port": 2412
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "vless",
+      "tag": "proxy",
+      "server": "SERVER_ADDRESS",
+      "server_port": 443,
+      "uuid": "UUID",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "SERVER_NAME",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "REALITY_PUBLIC_KEY",
+          "short_id": "REALITY_SHORT_ID"
+        }
+      }
+    }
+  ],
+  "route": {
+    "final": "proxy"
+  }
+}
+```
+
+Set `server_port` to the node's port and `fingerprint` to its `fp` value; keep `chrome` if `fp` is omitted. Remove `flow` or `short_id` if they are not present in the node. Upload `config.json` to `flash/configs/singbox/` using WinBox, then run the container commands below.
 
 ## Commands and parameters
 
